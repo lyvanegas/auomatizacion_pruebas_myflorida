@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <title>My Florida Corporation Filing Usa QA · Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="/" aria-label="MyFlorida QA inicio">
+          <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+            <!-- Pantalla web suspendida -->
+            <path d="m224 159 18-17 245 139v192L224 337z" fill="#aabaff"/>
+            <path d="m235 173 238 133v153L235 325z" fill="#758cff"/>
+            <path d="m248 185 212 119v138L248 322z" fill="#d8ddff"/>
+            <circle cx="253" cy="183" r="4" fill="#fff"/><circle cx="266" cy="190" r="4" fill="#fff"/><circle cx="279" cy="197" r="4" fill="#fff"/>
+            <path d="m277 230 111 62v59l-111-62z" fill="#4568ff"/>
+            <path d="m287 246 91 51v30l-91-51z" fill="#fff"/>
+            <path d="m255 301 36 20v46l-36-20zM318 337l43 24v45l-43-24zM380 373l40 23v44l-40-23z" fill="#4f6fff"/>
+            <!-- Torre de grúa y base -->
+            <path d="m79 376 81-47 92 53-81 48z" fill="#253d78"/>
+            <path d="m79 376 92 54v26l-92-54z" fill="#324e91"/>
+            <path d="m171 430 81-48v26l-81 48z" fill="#1d315f"/>
+            <path d="m132 116 35 20v242l-35-20z" fill="#263e79"/>
+            <path d="m153 128 35-20v242l-35 20z" fill="#17284e"/>
+            <path d="m136 148 34 21m-34 14 34 21m-34 14 34 21m-34 14 34 21m-34 14 34 21m-34 14 34 21m-34 14 34 21m-34 14 34 21" fill="none" stroke="#5474bc" stroke-width="5"/>
+            <path d="m164 169-24 15m24 20-24 15m24 20-24 15m24 20-24 15m24 20-24 15m24 20-24 15m24 20-24 15" fill="none" stroke="#101e3e" stroke-width="5"/>
+            <!-- Brazo y contrapeso -->
+            <path d="m48 35 301 171-16 18L32 53z" fill="#253f7f"/>
+            <path d="m48 35 301 171-4 8L44 43z" fill="#3859a6"/>
+            <path d="m53 43 32 19v43L53 87zM120 81l38 22v38l-38-22z" fill="#4568ff"/>
+            <path d="m329 207 17 10v44l-17-10z" fill="#17284e"/>
+            <path d="m325 246 24 14 10 24-15 17-21-12-8-24z" fill="#253d78"/>
+            <path d="m330 291 11 7" stroke="#101e3e" stroke-width="7"/>
+            <!-- Botones inferiores -->
+            <path d="m203 431 36-20 38 22-37 22z" fill="#57b9f4"/>
+            <path d="m203 431 37 24v18l-37-22z" fill="#4164f4"/>
+            <path d="m291 466 41-24 44 25-43 25z" fill="#bac6ff"/>
+            <path d="m291 466 42 26v16l-42-25z" fill="#8fa2f4"/>
+            <path d="m217 435 31-8-16 23z" fill="#fff"/>
+          </svg>
+          <span class="brand-copy"><strong>My Florida Corporation Filing Usa</strong><small>QA AUTOMATION</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="navigation">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Resumen</a>
+          <a class="nav-item" href="#today-blast-totals"><span class="nav-icon">Σ</span> Totales de hoy</a>
+          <a class="nav-item" href="#today-blasts"><span class="nav-icon">↗</span> Blasts de hoy</a>
+          <a class="nav-item" href="#quality-chart"><span class="nav-icon">▥</span> Gráficos</a>
+          <a class="nav-item" href="#campaign-trend"><span class="nav-icon">▤</span> Campañas semanales</a>
+          <a class="nav-item" href="#domain-matrix"><span class="nav-icon">◎</span> Matriz de dominios</a>
+          <a class="nav-item" href="#weekly-domains"><span class="nav-icon">↙</span> Revisión semanal</a>
+          <a class="nav-item" href="#manual-check"><span class="nav-icon">✓</span> Validación manual</a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="connection-dot"></span>
+          <span>Datos locales del proyecto</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong>QA Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span class="connection-dot"></span> LOCAL</span>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Actualizar datos" title="Actualizar datos">↻</button>
+          </div>
+        </header>
+
+        <section class="page-heading" id="overview">
+          <div>
+            <p class="eyebrow">QUALITY OVERVIEW</p>
+            <h1>QA Dashboard </h1>
+               <h1>My Florida Corporation Filing Usa</h1>
+            <p class="page-description">Actividad de campañas y cobertura de pruebas para My Florida Corporation Filing Usa</p>
+          </div>
+          <div class="run-selector">
+            <label for="run-select">Corrida de matriz</label>
+            <select id="run-select" disabled>
+              <option>Cargando corridas…</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="notice" id="load-state" role="status">Cargando manifiestos locales…</div>
+
+        <div class="summary-grid">
+
+          <section class="panel blast-totals-panel" id="today-blast-totals" aria-labelledby="today-blast-totals-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ACTIVIDAD DE CAMPAÑAS</p>
+                <h2 id="today-blast-totals-title">Campañas corriendo hoy</h2>
+              </div>
+              <span class="summary-date"><span class="connection-dot"></span><span id="today-blast-totals-date">Consultando…</span></span>
+            </div>
+            <div class="blast-chart" id="blast-totals-chart" role="group" aria-label="Gráfico de cantidades por tipo de blast">
+              <p class="chart-empty">Cargando gráfico…</p>
+            </div>
+            <div class="table-footer"><span id="blast-chart-total">Sumatoria de cantidad por tipo y estado.</span><span>Fuente: blasts RUNNING creados hoy.</span></div>
+          </section>
+
+          <section class="panel quality-chart-panel" id="quality-chart" aria-labelledby="quality-chart-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RESULTADOS DE LA MATRIZ</p>
+                <h2 id="quality-chart-title">Aprobados y fallidos por formulario</h2>
+              </div>
+              <span class="chart-caption" id="quality-chart-caption">Corrida seleccionada</span>
+            </div>
+            <div id="matrix-quality-chart" class="matrix-donut-chart" role="group" aria-label="Gráfico circular de estados de BOI y RENEW">
+              <p class="chart-empty">Cargando gráfico…</p>
+            </div>
+          </section>
+          
+          <section class="daily-summary-card daily-summary-primary">
+            <div class="daily-summary-label">PRUEBAS DE FORMULARIOS</div>
+            <strong id="today-matrix-total">—</strong>
+            <span id="today-matrix-detail">BOI/RENEW ejecutados hoy</span>
+          </section>
+          <section class="daily-summary-card daily-summary-cyan">
+            <div class="daily-summary-label">DOMINIOS REVISADOS</div>
+            <strong id="today-weekly-total">—</strong>
+            <span id="today-weekly-detail">Revisión semanal de hoy</span>
+          </section>
+          <section class="daily-summary-card daily-summary-green">
+            <div class="daily-summary-label">BLASTS DE HOY</div>
+            <strong id="today-blasts-total">—</strong>
+            <span id="today-blasts-detail">Consulta de solo lectura</span>
+          </section>
+          <section class="daily-summary-card daily-summary-violet">
+            <div class="daily-summary-label">CALIDAD DEL DÍA</div>
+            <strong id="today-quality-total">—</strong>
+            <span id="today-quality-detail">Aprobados sobre pruebas evaluadas</span>
+          </section>
+          
+        </div>
+
+        <section class="panel trends-panel" id="trends" aria-labelledby="trends-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TENDENCIAS DE QA</p>
+              <h2 id="trends-title">Revisión semanal de páginas oficiales</h2>
+            </div>
+            <span class="chart-caption">Manifiestos locales</span>
+          </div>
+          <div class="trend-grid">
+            <div class="trend-card">
+              <div class="trend-card-heading">
+                <span>Resultados por corrida</span>
+                <span class="trend-legend"><i class="trend-dot passed"></i>Aprobadas <i class="trend-dot failed"></i>Fallidas</span>
+              </div>
+              <div id="weekly-trend-chart" class="trend-chart" role="img" aria-label="Resultados de revisiones semanales"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel campaign-trend-panel" id="campaign-trend" aria-labelledby="campaign-trend-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CAMPAÑAS RUNNING</p>
+              <h2 id="campaign-trend-title">Destinatarios BOI y RENEW · semana actual</h2>
+            </div>
+            <span class="chart-caption" id="campaign-trend-caption">Consulta de solo lectura · No confirma entrega</span>
+          </div>
+          <div id="campaign-trend-chart" class="campaign-trend-chart" role="img" aria-label="Cantidad diaria de destinatarios BOI y RENEW en blasts RUNNING de lunes a domingo en la semana actual"></div>
+          <p class="campaign-trend-note">Cantidad reportada por blasts RUNNING; no confirma correos enviados o entregados.</p>
+        </section>
+
+        <section class="panel blasts-panel" id="today-blasts" aria-labelledby="today-blasts-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACTIVIDAD DE CAMPAÑAS</p>
+              <h2 id="today-blasts-title">Blasts creados hoy · RUNNING</h2>
+            </div>
+            <span class="blasts-updated" id="blasts-updated">Consultando…</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Domain</th><th>State</th><th>Type</th><th>Recipients</th><th>Cantidad</th><th>Fecha completa</th></tr>
+              </thead>
+              <tbody id="today-blast-rows">
+                <tr><td class="empty-row" colspan="6">Consultando blasts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="today-blast-count">—</span><span>Se muestran solo blasts RUNNING · Consulta de solo lectura.</span></div>
+        </section>
+
+        <section class="panel matrix-panel" id="domain-matrix">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">COBERTURA POR DOMINIO</p>
+              <h2>Domain matrix</h2>
+            </div>
+            <div class="filters">
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="domain-search" type="search" placeholder="Buscar dominio…" autocomplete="off">
+              </label>
+              <label class="sr-only" for="status-filter">Filtrar por estado</label>
+              <select id="status-filter">
+                <option value="all">Todos los estados</option>
+                <option value="failed">Con fallos</option>
+                <option value="passed">Aprobados</option>
+                <option value="missing">Sin resultado</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dominio</th><th>BOI</th><th>RENEW</th><th>Automatización</th></tr>
+              </thead>
+              <tbody id="domain-rows">
+                <tr><td class="empty-row" colspan="4">Cargando resultados…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="table-count">—</span><span id="matrix-result-summary">Los resultados reflejan solo la corrida seleccionada.</span></div>
+        </section>
+
+        <section class="panel weekly-panel" id="weekly-domains">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VALIDACIÓN SEMANAL</p>
+              <h2>Estado de páginas oficiales</h2>
+            </div>
+            <div class="weekly-run-meta">
+              <label for="weekly-run-select">Corrida semanal</label>
+              <select id="weekly-run-select" disabled>
+                <option>Cargando corridas…</option>
+              </select>
+            </div>
+          </div>
+          <div class="weekly-summary">
+            <div class="weekly-summary-card"><span>Dominios aprobados</span><strong id="weekly-passed">—</strong></div>
+            <div class="weekly-summary-card"><span>Fallidos</span><strong id="weekly-failed">—</strong></div>
+            <div class="weekly-summary-card"><span>Scroll completo validado</span><strong id="weekly-scroll">—</strong></div>
+            <div class="weekly-summary-card"><span>Estado de corrida</span><strong id="weekly-status">—</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dominio</th><th>Homepage</th><th>Scroll al final</th><th>Duración</th><th>Detalle</th></tr></thead>
+              <tbody id="weekly-domain-rows">
+                <tr><td class="empty-row" colspan="5">Cargando resultados…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="weekly-count">—</span><span>La prueba visita cada homepage y recorre el contenido hasta el final.</span></div>
+        </section>
+
+        <section class="panel manual-panel" id="manual-check">
+          <div class="manual-icon">✓</div>
+          <div class="manual-copy">
+            <p class="eyebrow">VALIDACIÓN INDEPENDIENTE</p>
+            <h2>Registrar prueba manual</h2>
+            <p>Guarda el dominio, el flujo y el resultado observado. Estos registros se mantienen separados de los resultados automatizados.</p>
+            <form id="manual-check-form" class="manual-form">
+              <div class="manual-form-grid">
+                <label>Dominio
+                  <input name="domain" type="text" placeholder="ejemplo.com" autocomplete="off" required>
+                </label>
+                <label>Flujo
+                  <select name="formType" required>
+                    <option value="BOI">BOI</option>
+                    <option value="RENEW">RENEW</option>
+                    <option value="MCA">MCA</option>
+                    <option value="OTRO">Otro</option>
+                  </select>
+                </label>
+                <label>Resultado
+                  <select name="result" required>
+                    <option value="PASSED">Aprobado</option>
+                    <option value="FAILED">Fallido</option>
+                    <option value="BLOCKED">Bloqueado</option>
+                  </select>
+                </label>
+              </div>
+              <label class="manual-notes-label">Observación
+                <textarea name="notes" rows="2" maxlength="1000" placeholder="Describe el resultado o el motivo del fallo. No incluyas credenciales ni datos personales."></textarea>
+              </label>
+              <div class="manual-form-actions">
+                <button class="primary-button" type="submit">Guardar prueba</button>
+                <span id="manual-form-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+            <div class="manual-records">
+              <h3>Registros manuales guardados</h3>
+              <div id="manual-check-list" class="table-wrap">
+                <p class="chart-empty">Cargando registros…</p>
+              </div>
+            </div>
+            <div class="manual-legacy">
+              <h3>Confirmaciones BOI reportadas anteriormente</h3>
+              <div class="manual-domains" id="manual-domains"></div>
+            </div>
+          </div>
+          <span class="manual-tag">MANUAL · NO AUTOMATIZADO</span>
+        </section>
+        <footer class="page-footer">MyFlorida QA Automation <span>·</span> Los pagos reales no forman parte de estas pruebas.</footer>
+      </main>
+    </div>
+  </body>
+</html>

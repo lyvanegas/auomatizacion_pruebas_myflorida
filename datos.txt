@@ -1,0 +1,15 @@
+para abrir el dasboard npm run dashboard
+
+El test para validar el login es npm run test:login:success:visual
+
+en mca-complete.spec.js se corre con npm run test:mca:complete:visual.
+
+en boi-complete.spec.js.se corre con npm run test:boi:complete:visual. 
+
+en renew-complete.spec.js se ejecuta con npm run test:renew:complete:visual.
+
+para correr la matriz de dominios npm run test:domains:matrix:visual
+
+dominios paginas oficiaes funcionando npm run test:domains:weekly:visual
+
+para correr dominio individual npx playwright test --config=playwright.domain-matrix.config.js --headed --grep "on corporatefilingusa[.]com"

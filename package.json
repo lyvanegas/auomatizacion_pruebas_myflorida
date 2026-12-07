@@ -1,0 +1,45 @@
+{
+  "name": "myflorida-qa-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test tests/smoke/smoke.spec.js",
+    "test:smoke:visual": "HEADLESS=false npx playwright test tests/smoke/smoke.spec.js --headed",
+    "test:login:visual": "HEADLESS=false TEST_TIMEOUT=45000 VISUAL_PAUSE_MS=20000 npx playwright test tests/authentication/login-real.spec.js --grep 'login page loads with the expected fields' --headed",
+    "test:login:success:visual": "HEADLESS=false TEST_TIMEOUT=60000 VISUAL_STEP_PAUSE_MS=3000 VISUAL_PAUSE_MS=15000 npx playwright test tests/authentication/login-real.spec.js --grep 'successful login with real credentials' --headed",
+    "test:campaigns:visual": "HEADLESS=false TEST_TIMEOUT=60000 VISUAL_PAUSE_MS=20000 npx playwright test tests/campaigns/campaigns-page.spec.js --grep 'after login, the campaigns module loads visibly' --headed",
+    "test:campaigns:mca:visual": "HEADLESS=false TEST_TIMEOUT=90000 VISUAL_PAUSE_MS=15000 npx playwright test tests/campaigns/campaigns-page.spec.js --grep 'filters the Business Revenue MCA campaign without creating a blast' --headed",
+    "test:mca:blast-email:visual": "HEADLESS=false VISUAL_PAUSE_MS=10000 npx playwright test tests/e2e/mca-blast-email.spec.js --headed",
+    "test:blasts:visual": "HEADLESS=false TEST_TIMEOUT=60000 VISUAL_PAUSE_MS=20000 npx playwright test tests/campaigns/blast-list-read.spec.js --headed",
+    "test:domains:weekly": "npx playwright test tests/domains/domains-weekly.spec.js",
+    "test:domains:weekly:visual": "npx playwright test tests/domains/domains-weekly.spec.js --headed",
+    "test:domains:matrix:visual": "HEADLESS=false DOMAIN_MATRIX_VISUAL_PAUSE_MS=5000 npx playwright test --config=playwright.domain-matrix.config.js --headed",
+    "test:mca:complete:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true REUSE_QA_SESSION=true FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test --config=playwright.saved-session.config.js tests/e2e/mca-complete.spec.js --headed",
+    "test:mca:blast-status": "npx playwright test tests/e2e/mca-blast-status.spec.js",
+    "test:mca:form-payment:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test tests/e2e/mca-form-payment-resume.spec.js --headed",
+    "test:campaigns:boi:visual": "HEADLESS=false TEST_TIMEOUT=60000 VISUAL_PAUSE_MS=20000 npx playwright test tests/campaigns/campaigns-page.spec.js --grep 'filters the BOI campaign without creating a blast' --headed",
+    "test:boi:complete:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true REUSE_QA_SESSION=true FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test --config=playwright.saved-session.config.js tests/e2e/boi-complete.spec.js --headed",
+    "test:boi:blast-status": "npx playwright test tests/e2e/boi-blast-status.spec.js",
+    "test:boi:form-payment:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test tests/e2e/boi-form-payment-resume.spec.js --headed",
+    "test:renew:complete:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true REUSE_QA_SESSION=true RENEW_BLAST_QUANTITY=10 FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test --config=playwright.saved-session.config.js tests/e2e/renew-complete.spec.js --headed",
+    "test:renew:resume:visual": "HEADLESS=false MANUAL_PAYMENT_ENTRY=true REUSE_QA_SESSION=true RENEW_RESUME_EXISTING_BLAST=true FORM_VISUAL_PAUSE_MS=5000 PAYMENT_GATE_VISUAL_PAUSE_MS=30000 npx playwright test --config=playwright.saved-session.config.js tests/e2e/renew-complete.spec.js --headed",
+    "test:campaign-flows:shared-session": "REUSE_QA_SESSION=true npx playwright test --config=playwright.flows.config.js",
+    "test:campaign-flows:shared-session:visual": "HEADLESS=false REUSE_QA_SESSION=true FORM_VISUAL_PAUSE_MS=1000 PAYMENT_GATE_VISUAL_PAUSE_MS=10000 npx playwright test --config=playwright.flows.config.js --headed",
+    "test:renew:full": "npx playwright test tests/e2e/renew-complete.spec.js",
+    "dashboard": "node src/reporting/dashboard-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "imapflow": "^2.0.2",
+    "mailparser": "^3.9.24"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
